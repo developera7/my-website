@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tap The Coin - Arhaan Games</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom, #111, #333);
+      color: white;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 32px;
+    }
+
+    #score, #timer {
+      font-size: 24px;
+      margin: 10px;
+    }
+
+    #gameArea {
+      margin-top: 30px;
+      position: relative;
+      height: 60vh;
+    }
+
+    #coin {
+      width: 100px;
+      height: 100px;
+      background: gold;
+      border-radius: 50%;
+      position: absolute;
+      cursor: pointer;
+      box-shadow: 0 0 20px yellow;
+      display: none;
+    }
+
+    #startBtn {
+      padding: 15px 30px;
+      font-size: 20px;
+      background: gold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #result {
+      font-size: 28px;
+      margin-top: 20px;
+      color: yellow;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎮 Tap The Coin</h1>
+  <div id="score">Score: 0</div>
+  <div id="timer">Time: 30</div>
+  <button id="startBtn">Start Game</button>
+
+  <div id="gameArea">
+    <div id="coin"></div>
+  </div>
+
+  <div id="result"></div>
+
+  <script>
+    let score = 0;
+    let timeLeft = 30;
+    let gameRunning = false;
+
+    const scoreDisplay = document.getElementById("score");
+    const timerDisplay = document.getElementById("timer");
+    const coin = document.getElementById("coin");
+    const startBtn = document.getElementById("startBtn");
+    const result = document.getElementById("result");
+    const gameArea = document.getElementById("gameArea");
+
+    function moveCoin() {
+      const maxX = gameArea.clientWidth - 100;
+      const maxY = gameArea.clientHeight - 100;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      coin.style.left = randomX + "px";
+      coin.style.top = randomY + "px";
+    }
+
+    coin.addEventListener("click", () => {
+      if (!gameRunning) return;
+
+      score++;
+      scoreDisplay.textContent = "Score: " + score;
+      moveCoin();
+    });
+
+    startBtn.addEventListener("click", () => {
+      score = 0;
+      timeLeft = 30;
+      gameRunning = true;
+
+      scoreDisplay.textContent = "Score: 0";
+      timerDisplay.textContent = "Time: 30";
+      result.textContent = "";
+
+      startBtn.style.display = "none";
+      coin.style.display = "block";
+
+      moveCoin();
+
+      const timer = setInterval(() => {
+        timeLeft--;
+        timerDisplay.textContent = "Time: " + timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          gameRunning = false;
+          coin.style.display = "none";
+          startBtn.style.display = "inline-block";
+          result.textContent = "Game Over! Your Score: " + score;
+        }
+      }, 1000);
+    });
+  </script>
+
+</body>
+</html>
